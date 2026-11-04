@@ -52,9 +52,9 @@ run exits cleanly instead of half-writing a snapshot.
 
 ## Can two runs share a repository?
 
-Yes, if they use different `--tmp-dir`s — that is what the lock is keyed on. Two runs with
-different `--out-dir`s but the same staging directory serialise: one succeeds, the other refuses
-before touching anything.
+Yes, if they use different `tmpDir` values in the config — a run takes a lock on both `outDir`
+and `tmpDir`, so two runs sharing either one serialise. Two runs with different `--out-dir`s but
+the same staging directory serialise: one succeeds, the other refuses before touching anything.
 
 ## Does it work offline?
 

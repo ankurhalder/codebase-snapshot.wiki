@@ -85,5 +85,5 @@ detected preset, that every file is either included or explained in `skipped[]`,
 | :--- | :--- |
 | `Refusing to replace outDir` | the directory was not written by this tool. Remove it yourself or point `--out-dir` elsewhere. |
 | `The config file could not be read` | fix or delete the config. The tool will not run on a silent fallback to defaults. |
-| `--watch does not apply to generate`… | the flag belongs to a different command; the message lists the ones that accept it. |
+| ``--watch does not apply to `validate`…`` | the flag belongs to a different command; the message lists the ones that accept it. |
 | `Unknown preset` | `describe` lists the 25 valid names. |

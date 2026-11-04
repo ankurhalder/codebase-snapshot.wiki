@@ -46,7 +46,7 @@ refuses to overwrite an existing config without `--force`.
 ## Verify the install
 
 ```bash
-npx @ankurhalder/codebase-snapshot@latest --version    # prints v4.0.1 or newer
+npx @ankurhalder/codebase-snapshot@latest --version    # prints v4.1.1 or newer
 npx @ankurhalder/codebase-snapshot@latest describe     # the full contract, in text
 ```
 
