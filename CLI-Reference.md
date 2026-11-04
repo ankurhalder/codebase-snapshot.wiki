@@ -40,8 +40,8 @@ snap [command] [options]          # same executable, shorter name
 | `--discovery <mode>` | generate, validate, explain | `auto` | `auto`, `git` or `walk`: how files are found. `walk` is the escape hatch when `.git` exists but git cannot list it |
 | `--preset <name>` | init | detected | one of the 25 presets; unknown names are a usage error |
 | `--include` / `--exclude <globs>` | init | unset | recorded into the generated config |
-| `--yes` / `--minimal` / `--force` | init | off | no prompts / only non-defaults / overwrite |
-| `--install` / `--target <name>` | skill | off / `all` | write the skill: `agents`, `claude`, `cursor`, `all` |
+| `--yes` / `--force` | init | off | no prompts / overwrite |
+| `--install` / `--target <name>` | skill | off / `all` | write the skill into `.claude/skills/`, `.cursor/rules/`, or both (`all`) |
 
 A flag that does not apply to the command is a usage error (exit 2), not a silent no-op. The
 message names the commands that do accept it.

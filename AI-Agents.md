@@ -18,20 +18,29 @@ the contract cannot drift from the parser.
 
 ```bash
 npx @ankurhalder/codebase-snapshot@latest skill                    # print it
-npx @ankurhalder/codebase-snapshot@latest skill --install          # write it into the repo
+npx @ankurhalder/codebase-snapshot@latest skill --install          # into the two registries
 npx @ankurhalder/codebase-snapshot@latest skill --install --target claude
 ```
 
 | Target | Writes |
 | :--- | :--- |
-| `agents` | the marked block in `AGENTS.md` |
 | `claude` | `.claude/skills/codebase-snapshot/SKILL.md` |
 | `cursor` | `.cursor/rules/codebase-snapshot.mdc` |
-| `all` (default) | all three |
+| `all` (default) | both |
 
-Installing is idempotent: a marked block is replaced in place, an existing hand-written
-`AGENTS.md` keeps everything around it, and a malformed marker is repaired without deleting your
-text.
+Both are **registries keyed by skill name**, so the file cannot be mistaken for your project's own
+documentation.
+
+The install does **not** write `AGENTS.md`. That file is your repository's agent contract — build
+commands, conventions, house rules — and a tool has no business editing it. Print the skill and
+paste it if you want it there, so the commit is yours:
+
+```bash
+npx @ankurhalder/codebase-snapshot@latest skill >> AGENTS.md
+```
+
+Installing is idempotent, and whatever it *creates* is appended to `.gitignore` in the same run, so
+an install leaves `git status` unchanged. A file that already existed is never ignored.
 
 ## The workflow an agent should follow
 
