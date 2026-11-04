@@ -10,24 +10,24 @@ there is one source of truth again.
 
 ## Documentation
 
-- [Getting started](https://codebase-snapshot.ankurhalder.com/install.html): install, every npm-compatible client, version pinning
-- [CLI reference](https://codebase-snapshot.ankurhalder.com/cli.html): every command, option and exit code
-- [Configuration](https://codebase-snapshot.ankurhalder.com/configuration.html): every setting, all 25 presets, budgets, hooks, secrets
-- [Snapshot output](https://codebase-snapshot.ankurhalder.com/output.html): directory layout and the full manifest schema
-- [AI agents](https://codebase-snapshot.ankurhalder.com/agent.html): the machine contract and the installable skill
-- [Troubleshooting](https://codebase-snapshot.ankurhalder.com/troubleshooting.html): every message and what to do about it
+- [Getting started](https://ankurhalder.github.io/codebase-snapshot/install.html): install, every npm-compatible client, version pinning
+- [CLI reference](https://ankurhalder.github.io/codebase-snapshot/cli.html): every command, option and exit code
+- [Configuration](https://ankurhalder.github.io/codebase-snapshot/configuration.html): every setting, all 25 presets, budgets, hooks, secrets
+- [Snapshot output](https://ankurhalder.github.io/codebase-snapshot/output.html): directory layout and the full manifest schema
+- [AI agents](https://ankurhalder.github.io/codebase-snapshot/agent.html): the machine contract and the installable skill
+- [Troubleshooting](https://ankurhalder.github.io/codebase-snapshot/troubleshooting.html): every message and what to do about it
 
 ## Guides
 
-- [Feeding a codebase to ChatGPT, Claude or Cursor](https://codebase-snapshot.ankurhalder.com/how-to-feed-a-repo-to-claude.html)
-- [Budgeting LLM context](https://codebase-snapshot.ankurhalder.com/how-to-context-budget.html)
-- [vs repomix](https://codebase-snapshot.ankurhalder.com/vs-repomix.html)
-- [vs gitingest](https://codebase-snapshot.ankurhalder.com/vs-gitingest.html)
-- [vs code2prompt](https://codebase-snapshot.ankurhalder.com/vs-code2prompt.html)
+- [Feeding a codebase to ChatGPT, Claude or Cursor](https://ankurhalder.github.io/codebase-snapshot/how-to-feed-a-repo-to-claude.html)
+- [Budgeting LLM context](https://ankurhalder.github.io/codebase-snapshot/how-to-context-budget.html)
+- [vs repomix](https://ankurhalder.github.io/codebase-snapshot/vs-repomix.html)
+- [vs gitingest](https://ankurhalder.github.io/codebase-snapshot/vs-gitingest.html)
+- [vs code2prompt](https://ankurhalder.github.io/codebase-snapshot/vs-code2prompt.html)
 
 ## Source
 
 - [Repository](https://github.com/ankurhalder/codebase-snapshot)
 - [npm](https://www.npmjs.com/package/codebase-snapshot)
-- [llms.txt](https://codebase-snapshot.ankurhalder.com/llms.txt): the agent-facing index
+- [llms.txt](https://ankurhalder.github.io/codebase-snapshot/llms.txt): the agent-facing index
 - [Changelog](https://github.com/ankurhalder/codebase-snapshot/blob/main/CHANGELOG.md)
