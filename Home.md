@@ -1,74 +1,33 @@
-# codebase-snapshot
+# codebase-snapshot documentation
 
-**Turn a repository into a snapshot an LLM can actually read.**
+> This wiki is closed. The documentation lives at the project site, where every page has a
+> permanent URL, a sitemap entry and a Markdown twin for agents to read.
 
-`codebase-snapshot` walks a codebase, reads every file through the TypeScript compiler and a set
-of language profiles, redacts credentials, and writes a partitioned Markdown snapshot plus a
-machine-readable index — sized to a token budget you choose, instead of hoping `cat **/*` fits.
+Why it moved: the same prose was maintained in three places (this wiki, `docs/` and the npm
+README), and none of them was canonical. Keeping three copies meant documenting every change
+three times or letting two of them rot. The site is generated from `docs/` in the repository, so
+there is one source of truth again.
 
-```bash
-npx @ankurhalder/codebase-snapshot@latest generate
-```
+## Documentation
 
-That writes `./snapshot/`: parts sized for a context window, a `manifest.json` index, an audit of
-what was redacted and what was skipped, a navigation map and a project tree.
+- [Getting started](https://codebase-snapshot.ankurhalder.com/install.html): install, every npm-compatible client, version pinning
+- [CLI reference](https://codebase-snapshot.ankurhalder.com/cli.html): every command, option and exit code
+- [Configuration](https://codebase-snapshot.ankurhalder.com/configuration.html): every setting, all 25 presets, budgets, hooks, secrets
+- [Snapshot output](https://codebase-snapshot.ankurhalder.com/output.html): directory layout and the full manifest schema
+- [AI agents](https://codebase-snapshot.ankurhalder.com/agent.html): the machine contract and the installable skill
+- [Troubleshooting](https://codebase-snapshot.ankurhalder.com/troubleshooting.html): every message and what to do about it
 
----
+## Guides
 
-## Start here
+- [Feeding a codebase to ChatGPT, Claude or Cursor](https://codebase-snapshot.ankurhalder.com/how-to-feed-a-repo-to-claude.html)
+- [Budgeting LLM context](https://codebase-snapshot.ankurhalder.com/how-to-context-budget.html)
+- [vs repomix](https://codebase-snapshot.ankurhalder.com/vs-repomix.html)
+- [vs gitingest](https://codebase-snapshot.ankurhalder.com/vs-gitingest.html)
+- [vs code2prompt](https://codebase-snapshot.ankurhalder.com/vs-code2prompt.html)
 
-| If you want to… | Read |
-| :--- | :--- |
-| Install it, or run it without installing | **[Installation](Installation)** |
-| Get a first snapshot and understand the output | **[Getting Started](Getting-Started)** |
-| Point an AI agent at it | **[AI Agents](AI-Agents)** |
-| Tune sizes, inclusions and secrets | **[Configuration](Configuration)** |
-| Know what every file in `snapshot/` means | **[Output](Output)** |
-| Look up a command or flag | **[CLI Reference](CLI-Reference)** |
-| Fix something that is failing | **[Troubleshooting](Troubleshooting)** |
-| Check a claim or a limitation | **[FAQ](FAQ)** |
+## Source
 
-## What it actually does
-
-- **Partitions by budget.** `--max-part-bytes 120k` means no part exceeds 120 KB. Files larger
-  than `largeFileBytes` get a head/tail preview with the omitted line count stated in the part.
-- **Indexes instead of guessing.** `manifest.json` records every included file with its layer,
-  kind, language, hash and part, and every skipped file with a reason. `validate` re-reads the
-  repository and exits non-zero on drift, so a pipeline can gate on the context being fresh.
-- **Redacts before writing.** 29 built-in rules cover AWS, Stripe, Slack, GitHub, Google, Twilio,
-  Vault, Docker Hub, HuggingFace and friends, plus assignments by credential-shaped key name,
-  `Authorization` headers and credentials embedded in URLs. Masking replaces only the matched
-  value, so the surrounding line survives.
-- **Refuses to guess.** An unknown preset, an unparseable config, an invalid budget and a flag
-  that does not apply to the command are all hard errors. The tool never silently falls back.
-- **Never deletes what it did not write.** The output directory is replaceable only when
-  `.codebase-snapshot` proves this tool wrote it and the directory holds nothing else.
-- **Tells you what it could not do.** Every excluded path carries one of eleven reasons; a UTF-16
-  file is transcoded rather than dropped, a file that is not valid UTF-8 is labelled
-  `utf-8-lossy`, and `manifest.files[]` states the bytes it actually emitted. When `.git` exists but
-  cannot be listed, the run refuses and `--discovery walk` is the documented escape hatch.
-- **Answers in JSON even when it fails.** `--format json` writes one parseable document on every
-  outcome — the payload on success, `{"error":{"message","exitCode"}}` on failure.
-
-## The three commands that matter
-
-```bash
-npx @ankurhalder/codebase-snapshot@latest init --yes   # optional: write a commented config
-npx @ankurhalder/codebase-snapshot@latest generate     # write ./snapshot/
-npx @ankurhalder/codebase-snapshot@latest validate     # exit 0 = still true, 1 = drift
-```
-
-Everything else — `report`, `explain`, `diff`, `describe`, `skill` — answers a question without
-you reading the whole snapshot.
-
-## Requirements
-
-Node.js **18 or newer**. One runtime dependency (`typescript`, used for AST analysis). No daemon,
-no service, no database.
-
-## Links
-
-- [npm](https://www.npmjs.com/package/@ankurhalder/codebase-snapshot) ·
-  [GitHub](https://github.com/ankurhalder/codebase-snapshot) ·
-  [Changelog](https://github.com/ankurhalder/codebase-snapshot/blob/main/CHANGELOG.md) ·
-  [Security policy](https://github.com/ankurhalder/codebase-snapshot/blob/main/SECURITY.md)
+- [Repository](https://github.com/ankurhalder/codebase-snapshot)
+- [npm](https://www.npmjs.com/package/codebase-snapshot)
+- [llms.txt](https://codebase-snapshot.ankurhalder.com/llms.txt): the agent-facing index
+- [Changelog](https://github.com/ankurhalder/codebase-snapshot/blob/main/CHANGELOG.md)
