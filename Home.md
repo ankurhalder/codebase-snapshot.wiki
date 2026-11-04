@@ -43,6 +43,12 @@ what was redacted and what was skipped, a navigation map and a project tree.
   that does not apply to the command are all hard errors. The tool never silently falls back.
 - **Never deletes what it did not write.** The output directory is replaceable only when
   `.codebase-snapshot` proves this tool wrote it and the directory holds nothing else.
+- **Tells you what it could not do.** Every excluded path carries one of eleven reasons; a UTF-16
+  file is transcoded rather than dropped, a file that is not valid UTF-8 is labelled
+  `utf-8-lossy`, and `manifest.files[]` states the bytes it actually emitted. When `.git` exists but
+  cannot be listed, the run refuses and `--discovery walk` is the documented escape hatch.
+- **Answers in JSON even when it fails.** `--format json` writes one parseable document on every
+  outcome — the payload on success, `{"error":{"message","exitCode"}}` on failure.
 
 ## The three commands that matter
 

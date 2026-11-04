@@ -20,6 +20,25 @@ with the command, the version from `--version`, and whether the output directory
 Related variants: `its .codebase-snapshot marker is empty`, `… carries no snapshot id`,
 `… is not a snapshot this generator wrote`.
 
+### `This directory is a git repository, but git could not list its files`
+
+```
+❌ Failed to generate snapshot: This directory is a git repository, but git could not list its files.
+   A fallback scan would see a different set of files …
+```
+
+An empty or half-cloned `.git`, a OneDrive-synced checkout whose `.git` is dehydrated, a
+`safe.directory` refusal or a corrupt index all produce this. The tool refuses rather than silently
+scanning something different, and the message names the escape hatch:
+
+```bash
+codebase-snapshot generate --discovery walk
+```
+
+`walk` scans the tree directly and reads `.gitignore` files itself. It is honest about what it cannot
+know: git's info/exclude, your global excludes file, and the fact that a tracked file whose name
+matches a `.gitignore` pattern is still part of the repository. Repair `.git` instead when you can.
+
 ## The config could not be read
 
 ```
