@@ -8,9 +8,27 @@ README), and none of them was canonical. Keeping three copies meant documenting 
 three times or letting two of them rot. The site is generated from `docs/` in the repository, so
 there is one source of truth again.
 
+## The command
+
+As of **0.9.2** the short command is `snapshot` (it replaced the old `snap` alias), and the bare
+command does the first run for you:
+
+```bash
+snapshot                          # detect the project, set it up, generate
+npx codebase-snapshot --autopilot # the same with no questions, for CI and agents
+```
+
+In a project with no configuration it reports the preset it detected and the file that decided it,
+asks once, then writes the config, adds the npm scripts and devDependency, installs and generates.
+A project that is already configured, or that has generated before, just generates. With no
+terminal and no `--autopilot` a first run exits 2 rather than guessing.
+
+`codebase-snapshot` remains the canonical name; `snapshot` is what a global install puts on your
+`PATH`.
+
 ## Documentation
 
-- [Getting started](https://ankurhalder.github.io/codebase-snapshot/install.html): install, every npm-compatible client, version pinning
+- [Getting started](https://ankurhalder.github.io/codebase-snapshot/install.html): install, every npm-compatible client, version pinning, the first run
 - [CLI reference](https://ankurhalder.github.io/codebase-snapshot/cli.html): every command, option and exit code
 - [Configuration](https://ankurhalder.github.io/codebase-snapshot/configuration.html): every setting, all 25 presets, budgets, hooks, secrets
 - [Snapshot output](https://ankurhalder.github.io/codebase-snapshot/output.html): directory layout and the full manifest schema
