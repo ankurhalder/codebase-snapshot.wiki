@@ -1,51 +1,71 @@
-# codebase-snapshot documentation
+# codebase-snapshot 0.20.12
 
-> This wiki is closed. The documentation lives at the project site, where every page has a
-> permanent URL, a sitemap entry and a Markdown twin for agents to read.
+Turn a repository into a size-budgeted, validated snapshot for an LLM or an MCP client.
 
-Why it moved: the same prose was maintained in three places (this wiki, `docs/` and the npm
-README), and none of them was canonical. Keeping three copies meant documenting every change
-three times or letting two of them rot. The site is generated from `docs/` in the repository, so
-there is one source of truth again.
+`codebase-snapshot` scans a repository, redacts secrets, packs the code into Markdown parts
+under a hard byte budget, and writes a `manifest.json` that records every included file,
+every skipped path and every truncated body. `validate` fails when the tree has moved since
+the snapshot was written. The MCP server exposes the snapshot as 26 tools, so an agent reads
+the validated artifact instead of walking the working tree.
 
-## The command
+## Quick start
 
-As of **0.9.2** the short command is `snapshot` (it replaced the old `snap` alias), and the bare
-command does the first run for you:
+    npx codebase-snapshot@0.20.12 init --yes
+    npx codebase-snapshot@0.20.12 generate
+    npx codebase-snapshot@0.20.12 validate
 
-```bash
-snapshot                          # detect the project, set it up, generate
-npx codebase-snapshot --autopilot # the same with no questions, for CI and agents
-```
+Or one command, from a clean checkout:
 
-In a project with no configuration it reports the preset it detected and the file that decided it,
-asks once, then writes the config, adds the npm scripts and devDependency, installs and generates.
-A project that is already configured, or that has generated before, just generates. With no
-terminal and no `--autopilot` a first run exits 2 rather than guessing.
+    npx codebase-snapshot@0.20.12 setup
 
-`codebase-snapshot` remains the canonical name; `snapshot` is what a global install puts on your
-`PATH`.
+The snapshot lands in `snapshot/` by default: `README.md`, `PROMPT.md`, `manifest.json`,
+`parts/*.md`, and `reports/` (project tree, navigation, audit).
 
-## Documentation
+## What it gives you
 
-- [Getting started](https://ankurhalder.github.io/codebase-snapshot/install.html): install, every npm-compatible client, version pinning, the first run
-- [CLI reference](https://ankurhalder.github.io/codebase-snapshot/cli.html): every command, option and exit code
-- [Configuration](https://ankurhalder.github.io/codebase-snapshot/configuration.html): every setting, all 25 presets, budgets, hooks, secrets
-- [Snapshot output](https://ankurhalder.github.io/codebase-snapshot/output.html): directory layout and the full manifest schema
-- [AI agents](https://ankurhalder.github.io/codebase-snapshot/agent.html): the machine contract and the installable skill
-- [Troubleshooting](https://ankurhalder.github.io/codebase-snapshot/troubleshooting.html): every message and what to do about it
+- **A hard budget.** `maxPartBytes` is enforced per part; a file that cannot fit is a
+  declared preview in `incomplete[]`, never a silently cut body.
+- **A complete account.** Every scanned path is in `files[]` or `skipped[]` with a reason.
+- **Redaction before writing.** Sensitive files stay out by default; secret values are masked
+  without emitting an excerpt of the matched line.
+- **A currentness check.** `validate` re-hashes the tree and detects drift; `health` audits the
+  written artifact for lies, leaks and wasted tokens.
+- **MCP and a browser.** `mcp` serves the snapshot over stdio or HTTP; `serve` provides a local
+  page to generate, preview and download it.
 
-## Guides
+## Wiki map
 
-- [Feeding a codebase to ChatGPT, Claude or Cursor](https://ankurhalder.github.io/codebase-snapshot/how-to-feed-a-repo-to-claude.html)
-- [Budgeting LLM context](https://ankurhalder.github.io/codebase-snapshot/how-to-context-budget.html)
-- [vs repomix](https://ankurhalder.github.io/codebase-snapshot/vs-repomix.html)
-- [vs gitingest](https://ankurhalder.github.io/codebase-snapshot/vs-gitingest.html)
-- [vs code2prompt](https://ankurhalder.github.io/codebase-snapshot/vs-code2prompt.html)
+| Page | What it covers |
+| :--- | :--- |
+| [Installation](Installation) | Node requirements, npx, global and project installs, agent skill |
+| [Getting Started](Getting-Started) | The first snapshot, output, validation, MCP |
+| [CLI Reference](CLI-Reference) | Every command, option and exit code |
+| [Configuration](Configuration) | Config discovery, budgets, artifacts, hooks, secrets |
+| [Output and Manifest](Output-and-Manifest) | Directory layout and the manifest contract |
+| [MCP Server](MCP-Server) | Transports, 26 tools, 7 prompts, resources and limits |
+| [Agents and Automation](Agents-and-Automation) | `describe`, the skill, CI and hooks |
+| [Security and Redaction](Security-and-Redaction) | Threat model, controls and residual risks |
+| [Remote Repositories](Remote-Repositories) | `--remote`, SSRF rules, provenance |
+| [Budgets and Retrieval](Budgets-and-Retrieval) | Byte/token budgets, slice, budget, context |
+| [Serve and Browser](Serve-and-Browser) | The local page, API, zip and MCP mount |
+| [Validation and Health](Validation-and-Health) | Drift, audit checks, signing |
+| [Workspaces](Workspaces) | `--workspace`, `WORKSPACE.json`, member health |
+| [Recipes](Recipes) | Copy-paste workflows for common jobs |
+| [Troubleshooting](Troubleshooting) | The messages people actually hit |
+| [FAQ](FAQ) | Short answers to common questions |
+| [Upgrading](Upgrading) | From 0.12.14 to 0.20.12 |
+| [Development](Development) | Repository layout, tests, release process |
+| [Comparisons](Comparisons) | repomix, gitingest, code2prompt |
+| [Architecture](Architecture) | How a run moves from scan to swap |
 
-## Source
+## Current release
 
-- [Repository](https://github.com/ankurhalder/codebase-snapshot)
-- [npm](https://www.npmjs.com/package/codebase-snapshot)
-- [llms.txt](https://ankurhalder.github.io/codebase-snapshot/llms.txt): the agent-facing index
-- [Changelog](https://github.com/ankurhalder/codebase-snapshot/blob/main/CHANGELOG.md)
+This wiki is written for **0.20.12**. It is the release that closed the fourth audit's live
+findings: MCP HTTP rate limiting and 413 flushing, Dockerfile continuation redaction, a
+16 MiB content-tool part cap, 404 for a missing serve source, IPv6 remote literals, `**`
+glob parity and brace-product bounds. See [Upgrading](Upgrading) and the
+[changelog](https://github.com/ankurhalder/codebase-snapshot/blob/main/CHANGELOG.md).
+
+The full documentation is generated from `docs/` at
+https://ankurhalder.github.io/codebase-snapshot/. This wiki is the community-readable map;
+the site is the canonical long-form reference.

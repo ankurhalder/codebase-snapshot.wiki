@@ -1,0 +1,57 @@
+# Budgets and Retrieval
+
+A snapshot is designed to fit a context window, not to be as small as possible. Budgets are
+enforced in bytes; token estimates are advisory.
+
+## Byte budgets
+
+`maxPartBytes` is a hard per-part ceiling. The partitioner fills a part until the next file
+would exceed it, then starts another. A single file larger than the part budget becomes a
+bounded preview with `truncationReason` and `omittedRanges`; it never silently loses bytes.
+
+`largeFileBytes` sets the preview threshold and can be lower than `maxPartBytes`. `maxPartTokens`
+is converted at four bytes per token and narrows the byte budget; the smaller ceiling wins.
+
+    {
+      "maxPartBytes": "292k",
+      "maxPartTokens": 64000,
+      "largeFileBytes": "200k"
+    }
+
+`--max-parts <n>` is the experimental inverse: it grows the part budget until the snapshot
+has at most n parts. The chosen budget is recorded in `manifest.budgets.maxPartBytes`; a
+warning says when it exceeds the configured ceiling.
+
+## Token estimates
+
+Two estimates exist, on purpose:
+
+- `manifest.totals.estimatedTokens` uses `estimateTokens()`: word runs, punctuation and
+  newline runs. It is the structural estimate the manifest reports.
+- The byte-ratio planner (`--budget-tokens`, the token tree) uses one token per four bytes.
+
+They differ by construction. Neither is a tokenizer count; every model tokenizes differently.
+Use `--token-tree` to write `reports/tokens.md` with the byte-ratio per-file table.
+
+## Selecting less
+
+    --include "src/**,docs/**"     # allow-list
+    --ignore "**/*.test.ts"       # one-run excludes
+    --staged                       # staged paths only
+    --changed-since main           # changed paths plus untracked
+    --with-dependents              # also include importers
+    --delta previous/snapshot      # only what changed since a base snapshot
+
+`--slice "question"` uses the retrieval planner to keep what answers a question;
+`--slice-tokens` sets its budget. `--budget-tokens` selects whole files by value per token.
+Both write `reports/selection.md` when the selection report is enabled.
+
+## MCP retrieval
+
+`snapshot_plan`, `snapshot_plan_for`, `snapshot_context`, `snapshot_answer` and
+`snapshot_budget` expose planning and windows without reading a whole part. `snapshot_locate`
+finds the part first; `snapshot_read` returns a window with `nextFromLine`.
+
+The search tools cap a scan at 4 MiB per part and report skipped oversized parts. Content
+tools refuse a part above 16 MiB. If a snapshot is deliberately huge, narrow it with
+`maxPartBytes` rather than asking a tool to load it whole.
