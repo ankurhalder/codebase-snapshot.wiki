@@ -33,9 +33,9 @@ config/selection mismatch, regenerate with the same flags you now use.
    lines published only at `x.y.0`. Pin an exact version when it matters.
 3. HTTP/MCP limits are strict: an empty batch is `-32600`, a body over the cap gets 413,
    content tools refuse a part over 16 MiB, and a clone in flight is cleaned on shutdown.
-4. Modern HTTP requests need `MCP-Protocol-Version`, `Mcp-Method` and, for named calls,
-   `Mcp-Name`. A missing or mismatched header is HTTP 400 with `-32020`; modern requests are
-   stateless and cacheable results carry `ttlMs`/`cacheScope`.
+4. Modern (`2026-07-28`) HTTP requests need `MCP-Protocol-Version`, `Mcp-Method` and, for
+   named calls, `Mcp-Name`. A missing or mismatched header is HTTP 400 with `-32020`; modern
+   requests are stateless and cacheable results carry `ttlMs`/`cacheScope`.
 
 ## If you are on 0.12.x
 
