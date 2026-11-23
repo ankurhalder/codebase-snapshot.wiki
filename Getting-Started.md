@@ -5,7 +5,7 @@ This page takes a repository from no configuration to a validated snapshot and a
 ## 1. Create a config
 
     cd /path/to/repo
-    npx codebase-snapshot@0.20.12 init --yes
+    npx codebase-snapshot@0.20.13 init --yes
 
 `--yes` accepts every default. The wizard writes `snapshot.config.json`, adds npm scripts,
 adds the devDependency and updates `.gitignore`. If the repository already has a config it
@@ -13,7 +13,7 @@ keeps it; `--force` replaces it.
 
 ## 2. Generate
 
-    npx codebase-snapshot@0.20.12 generate
+    npx codebase-snapshot@0.20.13 generate
 
 A normal run prints progress to stderr and writes:
 
@@ -31,7 +31,7 @@ refused, not erased. See [Output and Manifest](Output-and-Manifest).
 
 ## 3. Validate
 
-    npx codebase-snapshot@0.20.12 validate
+    npx codebase-snapshot@0.20.13 validate
 
 Exit `0` means the recorded tree still matches disk. Exit `1` means drift: a file changed, a
 skip reason changed, an artifact was edited, or the config digest moved. Regenerate rather
@@ -39,7 +39,7 @@ than hand-editing `manifest.json`.
 
 ## 4. Audit the artifact
 
-    npx codebase-snapshot@0.20.12 health --deep
+    npx codebase-snapshot@0.20.13 health --deep
 
 `health` checks hashes, artifact inventory, body replay, redaction, host paths, token fit,
 skip accounting and freshness. `--strict` turns warnings into a non-zero exit.
@@ -48,11 +48,11 @@ skip accounting and freshness. `--strict` turns warnings into a non-zero exit.
 
 stdio MCP:
 
-    npx -y codebase-snapshot@0.20.12 mcp
+    npx -y codebase-snapshot@0.20.13 mcp
 
 HTTP MCP:
 
-    npx -y codebase-snapshot@0.20.12 mcp --http --port 4789
+    npx -y codebase-snapshot@0.20.13 mcp --http --port 4789
 
 The server prints the bearer token once. In an MCP client configuration, pass the same `--cwd`
 you generated from, or `--root` per tool call. The read tools serve the snapshot, so an
@@ -60,7 +60,7 @@ excluded file cannot be read back and a redacted value stays redacted.
 
 ## 6. Try the browser page
 
-    npx codebase-snapshot@0.20.12 serve
+    npx codebase-snapshot@0.20.13 serve
 
 Open the printed URL, paste the token once, and generate or inspect the snapshot from the
 page. The MCP endpoint is mounted at `/mcp` on the same port.

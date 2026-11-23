@@ -1,4 +1,4 @@
-# codebase-snapshot 0.20.12
+# codebase-snapshot 0.20.13
 
 Turn a repository into a size-budgeted, validated snapshot for an LLM or an MCP client.
 
@@ -10,13 +10,13 @@ the validated artifact instead of walking the working tree.
 
 ## Quick start
 
-    npx codebase-snapshot@0.20.12 init --yes
-    npx codebase-snapshot@0.20.12 generate
-    npx codebase-snapshot@0.20.12 validate
+    npx codebase-snapshot@0.20.13 init --yes
+    npx codebase-snapshot@0.20.13 generate
+    npx codebase-snapshot@0.20.13 validate
 
 Or one command, from a clean checkout:
 
-    npx codebase-snapshot@0.20.12 setup
+    npx codebase-snapshot@0.20.13 setup
 
 The snapshot lands in `snapshot/` by default: `README.md`, `PROMPT.md`, `manifest.json`,
 `parts/*.md`, and `reports/` (project tree, navigation, audit).
@@ -53,17 +53,20 @@ The snapshot lands in `snapshot/` by default: `README.md`, `PROMPT.md`, `manifes
 | [Recipes](Recipes) | Copy-paste workflows for common jobs |
 | [Troubleshooting](Troubleshooting) | The messages people actually hit |
 | [FAQ](FAQ) | Short answers to common questions |
-| [Upgrading](Upgrading) | From 0.12.14 to 0.20.12 |
+| [Upgrading](Upgrading) | From 0.12.14 to 0.20.13 |
 | [Development](Development) | Repository layout, tests, release process |
 | [Comparisons](Comparisons) | repomix, gitingest, code2prompt |
 | [Architecture](Architecture) | How a run moves from scan to swap |
 
 ## Current release
 
-This wiki is written for **0.20.12**. It is the release that closed the fourth audit's live
-findings: MCP HTTP rate limiting and 413 flushing, Dockerfile continuation redaction, a
-16 MiB content-tool part cap, 404 for a missing serve source, IPv6 remote literals, `**`
-glob parity and brace-product bounds. See [Upgrading](Upgrading) and the
+This wiki is written for **0.20.13**, the MCP 2026-07-28 conformance release. Modern
+Streamable HTTP requests now validate their routing headers before dispatch, cacheable
+results carry the required hints, a missing modern resource is `-32602`, and the official
+MCP v2 client drives both modern stdio and HTTP in the test suite. It also includes the
+0.20.12 hardening: HTTP rate limiting and 413 flushing, Dockerfile continuation redaction,
+a 16 MiB content-tool cap, 404 for a missing serve source, IPv6 remote literals and
+brace-product bounds. See [Upgrading](Upgrading) and the
 [changelog](https://github.com/ankurhalder/codebase-snapshot/blob/main/CHANGELOG.md).
 
 The full documentation is generated from `docs/` at
