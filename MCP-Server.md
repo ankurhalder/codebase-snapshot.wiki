@@ -3,7 +3,8 @@
 `codebase-snapshot mcp` serves the repository to a Model Context Protocol client. Reads are live by
 default: a current `snapshot/manifest.json` is reused, uncommitted edits and new files are overlaid
 in memory, or a confined scan runs when no snapshot exists. It never writes into the repository
-unless `snapshot_generate` is called, and redaction still applies to every read.
+unless `snapshot_generate` is called, and redaction still applies to every read. The server is
+listed in the official MCP Registry as `io.github.ankurhalder/codebase-snapshot`.
 
 ## Transports
 
