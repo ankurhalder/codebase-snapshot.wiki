@@ -5,7 +5,7 @@ installable skill.
 
 ## describe
 
-    npx codebase-snapshot@0.20.13 describe --format json
+    npx codebase-snapshot@0.21.0 describe --format json
 
 The contract includes invocation, an ordered workflow, every command, every option with its
 default, exit codes, presets, artifacts, config settings, output layout, safety rules and the
@@ -14,8 +14,8 @@ contract cannot drift silently.
 
 ## The skill
 
-    npx codebase-snapshot@0.20.13 skill
-    npx codebase-snapshot@0.20.13 skill --install
+    npx codebase-snapshot@0.21.0 skill
+    npx codebase-snapshot@0.21.0 skill --install
 
 `--install` writes `.claude/skills/codebase-snapshot/SKILL.md` and
 `.cursor/rules/codebase-snapshot.mdc`, adds them to `.gitignore`, and never edits `AGENTS.md`.
@@ -27,7 +27,7 @@ The canonical text lives in `src/agent/skill.ts`; do not hand-edit an installed 
       "mcpServers": {
         "codebase-snapshot": {
           "command": "npx",
-          "args": ["-y", "codebase-snapshot@0.20.13", "mcp", "--cwd", "/abs/path/to/repo"]
+          "args": ["-y", "codebase-snapshot@0.21.0", "mcp", "--cwd", "/abs/path/to/repo"]
         }
       }
     }
@@ -39,10 +39,10 @@ says whether a snapshot exists and whether the tree moved.
 
 A non-interactive job should name its command:
 
-    npx -y codebase-snapshot@0.20.13 init --yes
-    npx -y codebase-snapshot@0.20.13 generate
-    npx -y codebase-snapshot@0.20.13 validate
-    npx -y codebase-snapshot@0.20.13 health --strict
+    npx -y codebase-snapshot@0.21.0 init --yes
+    npx -y codebase-snapshot@0.21.0 generate
+    npx -y codebase-snapshot@0.21.0 validate
+    npx -y codebase-snapshot@0.21.0 health --strict
 
 `--format json` keeps stdout parseable; progress is on stderr. Exit `1` fails the job on
 drift or a failed audit; exit `2` is a usage error.
@@ -55,7 +55,7 @@ delays the next command and the lock is held until it settles.
 
 ## Pre-commit
 
-    npx codebase-snapshot@0.20.13 init --install-hook
+    npx codebase-snapshot@0.21.0 init --install-hook
 
 The hook refuses to replace a foreign `pre-commit`. It checks that the snapshot is current
 before a commit; use `--no-verify` only when you know why.

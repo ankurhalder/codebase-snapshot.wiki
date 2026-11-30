@@ -29,7 +29,7 @@ for one-shot prompts; choose based on whether you need a manifest and drift chec
 
 - A hard per-part byte ceiling, not only a total.
 - Every skipped path has a reason; every preview has ranges.
-- A machine contract (`describe --format json`) and 26 MCP tools.
+- A machine contract (`describe --format json`) and seven focused MCP tools.
 - `validate` and `health` as first-class commands.
 - Redaction before writing, with a health re-scan.
 

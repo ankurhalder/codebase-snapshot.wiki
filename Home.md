@@ -1,22 +1,23 @@
-# codebase-snapshot 0.20.13
+# codebase-snapshot 0.21.0
 
 Turn a repository into a size-budgeted, validated snapshot for an LLM or an MCP client.
 
 `codebase-snapshot` scans a repository, redacts secrets, packs the code into Markdown parts
 under a hard byte budget, and writes a `manifest.json` that records every included file,
 every skipped path and every truncated body. `validate` fails when the tree has moved since
-the snapshot was written. The MCP server exposes the snapshot as 26 tools, so an agent reads
-the validated artifact instead of walking the working tree.
+the snapshot was written. The MCP server serves the repository as seven tools, live by default:
+an agent reuses a current manifest, overlays uncommitted edits in memory, or scans the tree when
+no snapshot exists, so excluded files stay out and redaction still applies.
 
 ## Quick start
 
-    npx codebase-snapshot@0.20.13 init --yes
-    npx codebase-snapshot@0.20.13 generate
-    npx codebase-snapshot@0.20.13 validate
+    npx codebase-snapshot@0.21.0 init --yes
+    npx codebase-snapshot@0.21.0 generate
+    npx codebase-snapshot@0.21.0 validate
 
 Or one command, from a clean checkout:
 
-    npx codebase-snapshot@0.20.13 setup
+    npx codebase-snapshot@0.21.0 setup
 
 The snapshot lands in `snapshot/` by default: `README.md`, `PROMPT.md`, `manifest.json`,
 `parts/*.md`, and `reports/` (project tree, navigation, audit).
@@ -42,7 +43,7 @@ The snapshot lands in `snapshot/` by default: `README.md`, `PROMPT.md`, `manifes
 | [CLI Reference](CLI-Reference) | Every command, option and exit code |
 | [Configuration](Configuration) | Config discovery, budgets, artifacts, hooks, secrets |
 | [Output and Manifest](Output-and-Manifest) | Directory layout and the manifest contract |
-| [MCP Server](MCP-Server) | Transports, 26 tools, 7 prompts, resources and limits |
+| [MCP Server](MCP-Server) | Transports, the seven tools, prompts, resources and limits |
 | [Agents and Automation](Agents-and-Automation) | `describe`, the skill, CI and hooks |
 | [Security and Redaction](Security-and-Redaction) | Threat model, controls and residual risks |
 | [Remote Repositories](Remote-Repositories) | `--remote`, SSRF rules, provenance |
@@ -53,21 +54,21 @@ The snapshot lands in `snapshot/` by default: `README.md`, `PROMPT.md`, `manifes
 | [Recipes](Recipes) | Copy-paste workflows for common jobs |
 | [Troubleshooting](Troubleshooting) | The messages people actually hit |
 | [FAQ](FAQ) | Short answers to common questions |
-| [Upgrading](Upgrading) | From 0.12.14 to 0.20.13 |
+| [Upgrading](Upgrading) | From 0.12.14 and 0.20.x to 0.21.0 |
 | [Development](Development) | Repository layout, tests, release process |
 | [Comparisons](Comparisons) | repomix, gitingest, code2prompt |
 | [Architecture](Architecture) | How a run moves from scan to swap |
 
 ## Current release
 
-This wiki is written for **0.20.13**, the MCP 2026-07-28 conformance release. Modern
-Streamable HTTP requests now validate their routing headers before dispatch, cacheable
-results carry the required hints, a missing modern resource is `-32602`, and the official
-MCP v2 client drives both modern stdio and HTTP in the test suite. It also includes the
-0.20.12 hardening: HTTP rate limiting and 413 flushing, Dockerfile continuation redaction,
-a 16 MiB content-tool cap, 404 for a missing serve source, IPv6 remote literals and
-brace-product bounds. See [Upgrading](Upgrading) and the
-[changelog](https://github.com/ankurhalder/codebase-snapshot/blob/main/CHANGELOG.md).
+This wiki is written for **0.21.0**, the seven-tool MCP milestone. The 27 overlapping tools are
+gone: `snapshot_impact`, `snapshot_context`, `snapshot_locate`, `snapshot_read`,
+`snapshot_validate`, `snapshot_explain` and `snapshot_generate` are the whole surface. Reads are
+live by default, so `impact` and `brief` work without a prior generate, and every answer carries
+a trust envelope naming its index source and freshness. The modern `2026-07-28` transport rules
+are unchanged: routing headers are validated before dispatch, cacheable results carry
+`ttlMs`/`cacheScope`, and a missing modern resource is `-32602`. See [Upgrading](Upgrading) and
+the [changelog](https://github.com/ankurhalder/codebase-snapshot/blob/main/CHANGELOG.md).
 
 The full documentation is generated from `docs/` at
 https://ankurhalder.github.io/codebase-snapshot/. This wiki is the community-readable map;

@@ -48,9 +48,11 @@ Both write `reports/selection.md` when the selection report is enabled.
 
 ## MCP retrieval
 
-`snapshot_plan`, `snapshot_plan_for`, `snapshot_context`, `snapshot_answer` and
-`snapshot_budget` expose planning and windows without reading a whole part. `snapshot_locate`
-finds the part first; `snapshot_read` returns a window with `nextFromLine`.
+`snapshot_context` plans and reads a task-sized selection; `snapshot_locate` finds a path,
+symbol, route or test without loading the part; `snapshot_read` returns a bounded window with
+`nextFromLine`; `snapshot_impact` maps a change; `snapshot_explain` accounts for inclusion and
+omission; `snapshot_validate` reports freshness. All of them use the live index and return a
+trust envelope naming the source and any partial-coverage reason.
 
 The search tools cap a scan at 4 MiB per part and report skipped oversized parts. Content
 tools refuse a part above 16 MiB. If a snapshot is deliberately huge, narrow it with

@@ -1,18 +1,19 @@
 # MCP Server
 
-`codebase-snapshot mcp` serves the validated snapshot to a Model Context Protocol client.
-Reads come from `parts/` and `manifest.json`, not from the working tree, so excluded files
-cannot be read back and redaction still applies.
+`codebase-snapshot mcp` serves the repository to a Model Context Protocol client. Reads are live by
+default: a current `snapshot/manifest.json` is reused, uncommitted edits and new files are overlaid
+in memory, or a confined scan runs when no snapshot exists. It never writes into the repository
+unless `snapshot_generate` is called, and redaction still applies to every read.
 
 ## Transports
 
 stdio (default):
 
-    npx -y codebase-snapshot@0.20.13 mcp --cwd /path/to/repo
+    npx -y codebase-snapshot@0.21.0 mcp --cwd /path/to/repo
 
 Streamable HTTP:
 
-    npx -y codebase-snapshot@0.20.13 mcp --http --port 4789
+    npx -y codebase-snapshot@0.21.0 mcp --http --port 4789
 
 The HTTP transport prints a bearer token; pass it as `Authorization: Bearer ...`. Loopback is
 the default; a non-loopback bind requires a token. `--no-auth` is refused off loopback.
@@ -41,28 +42,30 @@ The client is a development dependency only.
 
 ## Tools
 
-The server exposes 26 tools. Only `snapshot_generate` writes; the other 25 are marked
+The server exposes seven tools. Only `snapshot_generate` writes; the other six are marked
 `readOnlyHint`.
 
-| Group | Tools |
-| :--- | :--- |
-| Orient | `snapshot_status`, `snapshot_health`, `snapshot_budget`, `snapshot_stats` |
-| Discover | `snapshot_locate`, `snapshot_entrypoints`, `snapshot_routes`, `snapshot_neighbors`, `snapshot_cycles` |
-| Read | `snapshot_read`, `snapshot_context`, `snapshot_symbol`, `snapshot_search`, `snapshot_query`, `snapshot_explain` |
-| Plan | `snapshot_plan`, `snapshot_plan_for`, `snapshot_answer` |
-| Change-aware | `snapshot_diff_context`, `snapshot_review`, `snapshot_dependents`, `snapshot_tests` |
-| History/workspace | `snapshot_history`, `snapshot_workspace` |
-| Validate/build | `snapshot_validate`, `snapshot_generate` |
+| Tool | What it answers | Writes |
+| :--- | :--- | :--- |
+| `snapshot_impact` | What does this change reach? Symbol-pruned callers, routes, cycles, candidate tests and optional snippets. Omitting `paths` and `base` compares the working tree with `HEAD`. | no |
+| `snapshot_context` | What should be read for this task? A ranked, budgeted selection with a plan and omissions. | no |
+| `snapshot_locate` | Where is this path, symbol, route or test? File, part and line hints without loading the part. | no |
+| `snapshot_read` | Read a bounded window from a part, with `nextFromLine`. | no |
+| `snapshot_validate` | Is the snapshot current? `status`, `validate` or `health`, including what is missing. | no |
+| `snapshot_explain` | Why is this path here or absent? Inclusion, skip reason, redaction and callers. | no |
+| `snapshot_generate` | Write the snapshot, or preview it with `dryRun: true`. | yes |
 
-All tools take `outDir`; most take `root`. An `outDir` argument must resolve inside the served
-repository, and the project's configured `outDir`/`tmpDir` are confined to that root too.
-Responses are bounded: file windows default to 200 lines, a single response is capped at
-64 KiB, and content tools refuse a part above 16 MiB.
+An `outDir` tool argument must resolve inside the served repository, and the project's configured
+`outDir`/`tmpDir` are confined to that root too. Responses are bounded: file windows default to
+200 lines, a single response is capped at 64 KiB, and content tools refuse a part above 16 MiB.
+Every result carries a `trust` envelope: index source, freshness, coverage, redaction count and
+any explicit reason the answer is partial.
 
 ## Prompts
 
 Seven prompts: `orient`, `keep-current`, `audit`, `review`, `explain`, `onboard`,
-`security-review`. They are workflows, not magic; each names the tools it expects.
+`security-review`. They are workflows, not magic; each names the tools it expects, and a test
+holds the two lists together.
 
 ## Resources
 

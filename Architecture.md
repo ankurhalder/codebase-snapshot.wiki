@@ -40,9 +40,10 @@ snapshot. The ownership marker is written last, so a half-written directory is n
 
 ## 6. Read
 
-MCP and serve read only the snapshot: manifest, parts and confined reports. `partPathFor`
-requires a regular file whose real path stays inside `parts/`. Content tools cap a part at
-16 MiB; search caps a scan at 4 MiB per part.
+MCP reads are live by default: a current manifest is reused, uncommitted edits are overlaid in
+memory, or a confined scan runs when no snapshot exists. `serve` reads only the snapshot. When a
+part is read, `partPathFor` requires a regular file whose real path stays inside `parts/`.
+Content tools cap a part at 16 MiB; search caps a scan at 4 MiB per part.
 
 ## Invariants
 

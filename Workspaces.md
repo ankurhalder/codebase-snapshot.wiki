@@ -3,9 +3,9 @@
 `--workspace` packs several repositories into one run, one snapshot per member, plus a
 `WORKSPACE.json` index.
 
-    npx codebase-snapshot@0.20.13 generate --workspace packages/api,packages/web
-    npx codebase-snapshot@0.20.13 validate --workspace packages/api,packages/web
-    npx codebase-snapshot@0.20.13 health --all-members
+    npx codebase-snapshot@0.21.0 generate --workspace packages/api,packages/web
+    npx codebase-snapshot@0.21.0 validate --workspace packages/api,packages/web
+    npx codebase-snapshot@0.21.0 health --all-members
 
 Each member gets its own config resolution and its own output directory. The caller's
 generation flags are forwarded to every member; a member's own config is ignored for that run,
