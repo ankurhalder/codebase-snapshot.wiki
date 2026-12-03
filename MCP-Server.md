@@ -10,11 +10,11 @@ listed in the official MCP Registry as `io.github.ankurhalder/codebase-snapshot`
 
 stdio (default):
 
-    npx -y codebase-snapshot@0.21.0 mcp --cwd /path/to/repo
+    npx -y codebase-snapshot@0.22.1 mcp --cwd /path/to/repo
 
 Streamable HTTP:
 
-    npx -y codebase-snapshot@0.21.0 mcp --http --port 4789
+    npx -y codebase-snapshot@0.22.1 mcp --http --port 4789
 
 The HTTP transport prints a bearer token; pass it as `Authorization: Bearer ...`. Loopback is
 the default; a non-loopback bind requires a token. `--no-auth` is refused off loopback.
@@ -60,7 +60,9 @@ An `outDir` tool argument must resolve inside the served repository, and the pro
 `outDir`/`tmpDir` are confined to that root too. Responses are bounded: file windows default to
 200 lines, a single response is capped at 64 KiB, and content tools refuse a part above 16 MiB.
 Every result carries a `trust` envelope: index source, freshness, coverage, redaction count and
-any explicit reason the answer is partial.
+any explicit reason the answer is partial. A part read verifies the recorded SHA-256 and byte
+size first; a missing or tampered part falls back to live bytes and marks the result `partial`.
+`snapshot_context` returns numbered lines and says when a window was truncated.
 
 ## Prompts
 
@@ -87,4 +89,6 @@ against the body before dispatch, so an intermediary cannot route on one value w
 server executes another.
 
 MCP refuses executable configs and `includeSensitiveFiles: true`. Custom secret regexes are
-bounded, and a rejected regex is an error, not a silent no-match.
+bounded, and a rejected regex is an error, not a silent no-match. Cancellation stops the
+analysis worker; stateless HTTP notifications still find their call when `clientInfo` was only
+sent on the call, not on the cancellation.

@@ -2,8 +2,8 @@
 
 `serve` starts a local web page, a small API, and the MCP endpoint on one port.
 
-    npx codebase-snapshot@0.21.0 serve
-    npx codebase-snapshot@0.21.0 serve --port 4788 --token my-token
+    npx codebase-snapshot@0.22.1 serve
+    npx codebase-snapshot@0.22.1 serve --port 4788 --token my-token
 
 It prints the URL and a token. The token is generated per run unless `--token` is passed;
 `--no-auth` is refused on a non-loopback bind. The page asks for the token once and keeps it
@@ -47,3 +47,7 @@ bounded work, not a substitute for the token.
 For a remote host, use `--host` with a token or `--no-auth` only on a trusted loopback
 proxy. `docs/deploy.md` has a systemd example. The page is a local administration surface;
 do not expose it to the public internet without an authenticating proxy.
+
+The container entrypoint serves `SNAPSHOT_CWD` (default `/app`). To keep snapshots on a volume,
+mount it and set `SNAPSHOT_CWD: /data`; `serve` then accepts `/data` and any subdirectory. Without
+the override, `/data` is correctly outside the served root and the API answers HTTP 403.

@@ -11,8 +11,11 @@
 | `init` | Write a starter config; `--yes`, `--force`, `--dry-run`. |
 | `generate` (default) | Build the snapshot. |
 | `validate` / `check` | Re-hash the tree and report drift. |
-| `health` | Audit the written snapshot; `--deep`, `--strict`, `--all-members`, `--format json`. |
+| `health` | Audit the written snapshot; `--deep`, `--strict`, `--all-members`, `--no-config`, `--format json`. |
 | `report` | Print layer metrics and the secret audit for a repository. |
+| `impact` | Changed files, symbol-pruned callers, routes and candidate tests from the live index. |
+| `guard` | What the change left untouched; `--hook <client>` reads one host payload. |
+| `brief` | One redacted review pack for a question, a diff or changed paths. |
 | `explain <path>` | Show layer, kind, part, include/exclude reason for one path. |
 | `diff <a> <b>` | Compare two snapshots or manifest files. |
 | `describe` | Print the machine-readable contract; `--format json`. |
@@ -66,6 +69,18 @@
 `--help` prints the full table with the same defaults; `describe --format json` is the
 machine-readable contract and a test compares its defaults with a real dry run.
 
+## Change analysis
+
+`impact`, `guard` and `brief` share `--diff`, `--paths`, `--depth`, `--max-results`,
+`--no-live` and `--no-cache`. They work without a prior `generate`: the live index reuses a
+current manifest, overlays uncommitted edits, or scans the tree.
+
+`impact` adds `--tests-paths`, `--run`, `--precise`, `--include-imports` and
+`--include-cycles`. `guard` adds `--hook`, `--changed` and `--max-chars`. `brief` adds
+`--max-tokens`, `--lines-per-file`, `--include-tests`, `--copy` and `--out`.
+
+See [Change Guard](Change-Guard) and the site's impact and brief guides.
+
 ## Exit codes
 
 | Code | Meaning |
@@ -75,11 +90,13 @@ machine-readable contract and a test compares its defaults with a real dry run.
 | `2` | Usage error, no-TTY first run, or `update` cannot reach the registry. |
 
 `--format json` keeps stdout pure JSON in success and error cases. Progress goes to stderr.
+In text mode the human answer is normally on stderr too; `brief` writes its Markdown to stdout,
+and `impact` writes to stdout for `--tests-paths` and `--format markdown`.
 
 ## MCP and serve options
 
     --http                 Streamable HTTP instead of stdio
-    --port <n>             Bind port (0 picks a free one; default 4789)
+    --port <n>             Bind port (0 picks a free one; 4789 mcp, 4788 serve)
     --host <addr>          Bind address (default 127.0.0.1)
     --token <value>        Bearer token (generated per run by default)
     --no-auth              Allow unauthenticated; refused on a non-loopback bind

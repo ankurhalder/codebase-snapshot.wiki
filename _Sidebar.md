@@ -1,4 +1,4 @@
-**codebase-snapshot 0.21.0**
+**codebase-snapshot 0.22.1**
 
 [Home](Home)
 
@@ -12,6 +12,7 @@
 - [Output and Manifest](Output-and-Manifest)
 - [MCP Server](MCP-Server)
 - [Agents and Automation](Agents-and-Automation)
+- [Change Guard](Change-Guard)
 - [Budgets and Retrieval](Budgets-and-Retrieval)
 - [Remote Repositories](Remote-Repositories)
 - [Serve and Browser](Serve-and-Browser)

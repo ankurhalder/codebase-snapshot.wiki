@@ -17,10 +17,13 @@ never copied into an artifact, report or SARIF output. The scanner covers:
 
 - assignments, quoted and unquoted, long values with no length cliff;
 - PEM private-key blocks, including unterminated blocks and comment prefixes;
-- Dockerfile/Containerfile `ENV`/`ARG`, including line continuations;
-- YAML/JSON block scalars and values written on the next line;
+- Dockerfile/Containerfile `ENV`/`ARG`, including line continuations, space-form values and
+  `${VAR:-fallback}` / `${PREFIX}literal`;
+- YAML/JSON block scalars, values on the next line, key-line comments, `|2-`/`>2+` headers,
+  quoted-key scalars, YAML lists and JSON arrays;
 - concatenated literals and credentials beside an existing marker;
-- secrets in paths, summaries, diffs, logs, briefs and hook errors.
+- secrets in paths, summaries, diffs, logs, briefs and hook errors. Diff hunks are redacted
+  against both the old and new full files, so a partial -U3 PEM or block-scalar hunk cannot leak.
 
 A placeholder (`replace-me-...`, `<...>`) and a variable reference (`$TOKEN`) are not
 literal secrets and stay readable. The audit re-scans the emitted text and is idempotent.
@@ -30,7 +33,11 @@ literal secrets and stay readable. The audit re-scans the emitted text and is id
 `health` recomputes what the manifest claims: part/artifact hashes, body bytes and lines,
 per-section structure, skip accounting, token fit, freshness, and unmasked secrets. It also
 compares values from excluded sensitive files against the artifacts. `--deep` replays every
-full body against the source.
+full body against the source; when nothing can be replayed it reports `skip`, not `pass`.
+`health --no-config` audits a checkout without loading its executable config.
+
+Part reads through MCP verify the recorded SHA-256 and byte size. A missing or tampered part
+falls back to the working tree and marks the answer `partial`; it is never served as current.
 
 `--strict` promotes warnings to a non-zero exit. The repository's own warning is the host-path
 check finding documentation examples such as `/Users/you`; that is not a credential.
@@ -45,7 +52,8 @@ local writer.
 ## Executable configuration
 
 The CLI runs a repository's `.ts`/`.js`/`.mjs` config because the user invoked the repository's
-own command. MCP and `serve` refuse it, and a remote clone's config is never executed.
+own command. MCP and `serve` refuse it, a remote clone's config is never executed, and the
+Change Guard hook refuses it too because the hook runs automatically on every edit.
 
 ## Residual risks
 

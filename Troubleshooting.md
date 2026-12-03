@@ -11,8 +11,8 @@ would silently shadow it. Delete or rename the old file first.
 The bare command asks one question before writing a config. In CI there is no terminal, so it
 refuses to guess. Name the command:
 
-    npx -y codebase-snapshot@0.21.0 init --yes
-    npx -y codebase-snapshot@0.21.0 generate
+    npx -y codebase-snapshot@0.22.1 init --yes
+    npx -y codebase-snapshot@0.22.1 generate
 
 or use `--autopilot` / `setup`.
 
