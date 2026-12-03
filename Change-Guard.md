@@ -1,26 +1,29 @@
 # Change Guard
 
 `guard` answers one question after an edit: what did this change leave untouched?
-It reports transitive consumers, candidate tests and affected routes that are outside the diff,
-then stops. A clean check is silent.
+It reports transitive consumers, candidate tests, affected routes and exported public symbols
+that no documentation file mentions, then stops. A clean check is silent.
 
 ## Direct use
 
-    npx codebase-snapshot@0.22.1 guard --changed
-    npx codebase-snapshot@0.22.1 guard --diff origin/main
-    npx codebase-snapshot@0.22.1 guard --paths src/auth.ts --format json
+    npx codebase-snapshot@0.22.2 guard --changed
+    npx codebase-snapshot@0.22.2 guard --diff origin/main
+    npx codebase-snapshot@0.22.2 guard --paths src/auth.ts --format json
 
 The default is the working tree against `HEAD`. `--paths` treats named repository-relative
-paths as the change. `--diff <ref>` compares against a git ref. The command accepts
+paths as the change. `--diff <ref>` compares against a git ref. Documentation gaps are reported
+only when the repository has a Markdown/reStructuredText/AsciiDoc surface and only for exported
+symbols of at least three characters; the report adds `kind: "documentation"`, `symbols` and
+`omitted.documentation`. The command accepts
 `--depth` (default 3, max 8), `--max-results` (default 200), `--no-live`, `--no-cache` and
 `--no-config`.
 
 ## Hook mode
 
-    npx codebase-snapshot@0.22.1 guard --hook claude
-    npx codebase-snapshot@0.22.1 guard --hook copilot
-    npx codebase-snapshot@0.22.1 guard --hook codex
-    npx codebase-snapshot@0.22.1 guard --hook raw
+    npx codebase-snapshot@0.22.2 guard --hook claude
+    npx codebase-snapshot@0.22.2 guard --hook copilot
+    npx codebase-snapshot@0.22.2 guard --hook codex
+    npx codebase-snapshot@0.22.2 guard --hook raw
 
 Hook mode reads one host payload from stdin and writes the host-shaped `additionalContext`, or
 `{}` when there is nothing to report. It is fail-open: a malformed payload, an unreadable part, a
@@ -48,7 +51,7 @@ Copilot CLI and Devin:
     copilot plugin install ankurhalder/codebase-snapshot:agent-plugin
     devin plugins install ankurhalder/codebase-snapshot#agent-plugin
 
-The hook pins `codebase-snapshot@0.22.1`. The machine needs Node.js 18+ and `npx`.
+The hook pins `codebase-snapshot@0.22.2`. The machine needs Node.js 18+ and `npx`.
 
 ## Reading `--format json`
 

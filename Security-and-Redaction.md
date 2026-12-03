@@ -39,6 +39,16 @@ full body against the source; when nothing can be replayed it reports `skip`, no
 Part reads through MCP verify the recorded SHA-256 and byte size. A missing or tampered part
 falls back to the working tree and marks the answer `partial`; it is never served as current.
 
+## Hidden instructions and receipts
+
+Context, read and locate responses remove HTML comments that look like AI instructions,
+zero-width characters and bidi controls before returning text. The `security` array names the
+kind and line without echoing the payload; a multi-line comment is replaced with a marker while
+preserving line numbers. Context responses also carry a deterministic receipt: each chunk has a
+SHA-256, and a canonical digest covers chunks, omissions, security findings and trust. With
+`SNAPSHOT_SIGNING_KEY` configured, `signReceipt: true` adds an Ed25519 signature over that
+payload. A receipt proves what was returned; it does not prove the code was correct.
+
 `--strict` promotes warnings to a non-zero exit. The repository's own warning is the host-path
 check finding documentation examples such as `/Users/you`; that is not a credential.
 

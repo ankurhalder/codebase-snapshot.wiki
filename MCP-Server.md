@@ -6,15 +6,25 @@ in memory, or a confined scan runs when no snapshot exists. It never writes into
 unless `snapshot_generate` is called, and redaction still applies to every read. The server is
 listed in the official MCP Registry as `io.github.ankurhalder/codebase-snapshot`.
 
+## Context and receipts
+
+`snapshot_context` accepts a question, files, symbols or explicit `ranges`. An explicit symbol
+starts at its parsed declaration span; a range is numbered from the requested line. Hidden HTML
+comments that look like AI instructions, zero-width characters and bidi controls are removed
+before a body is returned and named in `security`. The response carries a deterministic
+`receipt`: per-chunk SHA-256 plus a canonical digest over chunks, omissions, security findings
+and trust. Set `signReceipt: true` with `SNAPSHOT_SIGNING_KEY` configured to add an Ed25519
+signature; without a key the request fails rather than pretending it is signed.
+
 ## Transports
 
 stdio (default):
 
-    npx -y codebase-snapshot@0.22.1 mcp --cwd /path/to/repo
+    npx -y codebase-snapshot@0.22.2 mcp --cwd /path/to/repo
 
 Streamable HTTP:
 
-    npx -y codebase-snapshot@0.22.1 mcp --http --port 4789
+    npx -y codebase-snapshot@0.22.2 mcp --http --port 4789
 
 The HTTP transport prints a bearer token; pass it as `Authorization: Bearer ...`. Loopback is
 the default; a non-loopback bind requires a token. `--no-auth` is refused off loopback.

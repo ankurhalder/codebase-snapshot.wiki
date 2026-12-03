@@ -33,6 +33,14 @@ Two estimates exist, on purpose:
 They differ by construction. Neither is a tokenizer count; every model tokenizes differently.
 Use `--token-tree` to write `reports/tokens.md` with the byte-ratio per-file table.
 
+## Context windows
+
+`snapshot_context` is the MCP path from a question to a bounded reading set. It starts an
+explicit symbol at its declaration span, honors explicit `ranges`, and only uses a question
+span when at least two name tokens match; otherwise it keeps the old file-head behavior. Every
+returned block carries real `fromLine`/`toLine` numbers and a receipt hash, and hidden
+instructions are filtered before the budget is applied.
+
 ## Selecting less
 
     --include "src/**,docs/**"     # allow-list

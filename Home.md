@@ -1,4 +1,4 @@
-# codebase-snapshot 0.22.1
+# codebase-snapshot 0.22.2
 
 Turn a repository into a size-budgeted, validated snapshot for an LLM or an MCP client.
 
@@ -7,20 +7,22 @@ under a hard byte budget, and writes a `manifest.json` that records every includ
 every skipped path and every truncated body. `validate` fails when the tree has moved since
 the snapshot was written. The MCP server serves the repository as seven tools, live by default:
 an agent reuses a current manifest, overlays uncommitted edits in memory, or scans the tree when
-no snapshot exists, so excluded files stay out and redaction still applies. The bundled **Change
-Guard** reports the consumers, tests and routes an edit did not touch, and stays silent when the
-change is complete.
+no snapshot exists, so excluded files stay out and redaction still applies. `snapshot_context`
+starts an explicit symbol at its declaration span or a requested line range, removes hidden
+instructions, and returns a context receipt that hashes what was shown. The bundled **Change
+Guard** reports the consumers, tests, routes and undocumented public symbols an edit did not
+touch, and stays silent when the change is complete.
 
 ## Quick start
 
-    npx codebase-snapshot@0.22.1 init --yes
-    npx codebase-snapshot@0.22.1 generate
-    npx codebase-snapshot@0.22.1 validate
-    npx codebase-snapshot@0.22.1 guard --changed
+    npx codebase-snapshot@0.22.2 init --yes
+    npx codebase-snapshot@0.22.2 generate
+    npx codebase-snapshot@0.22.2 validate
+    npx codebase-snapshot@0.22.2 guard --changed
 
 Or one command, from a clean checkout:
 
-    npx codebase-snapshot@0.22.1 setup
+    npx codebase-snapshot@0.22.2 setup
 
 The snapshot lands in `snapshot/` by default: `README.md`, `PROMPT.md`, `manifest.json`,
 `parts/*.md`, and `reports/` (project tree, navigation, audit).
@@ -36,8 +38,12 @@ The snapshot lands in `snapshot/` by default: `README.md`, `PROMPT.md`, `manifes
   written artifact for lies, leaks and wasted tokens.
 - **MCP and a browser.** `mcp` serves the snapshot over stdio or HTTP; `serve` provides a local
   page to generate, preview and download it.
-- **A guard for the change.** `guard` reports untouched consumers, candidate tests and affected
-  routes; the plugin can run it after every edit and stays silent when nothing is left.
+- **A guard for the change.** `guard` reports untouched consumers, candidate tests, affected
+  routes and undocumented public symbols; the plugin can run it after every edit and stays silent
+  when nothing is left.
+- **Evidence, not file heads.** `snapshot_context` uses parsed declaration spans or explicit
+  ranges, filters hidden instructions, and returns a SHA-256 context receipt (optionally Ed25519
+  signed) that a reviewer can verify.
 
 ## Wiki map
 
@@ -60,20 +66,20 @@ The snapshot lands in `snapshot/` by default: `README.md`, `PROMPT.md`, `manifes
 | [Recipes](Recipes) | Copy-paste workflows for common jobs |
 | [Troubleshooting](Troubleshooting) | The messages people actually hit |
 | [FAQ](FAQ) | Short answers to common questions |
-| [Upgrading](Upgrading) | From 0.12.14 and 0.20.x to 0.22.1 |
+| [Upgrading](Upgrading) | From 0.12.14 and 0.20.x to 0.22.2 |
 | [Development](Development) | Repository layout, tests, release process |
 | [Comparisons](Comparisons) | repomix, gitingest, code2prompt |
 | [Architecture](Architecture) | How a run moves from scan to swap |
 
 ## Current release
 
-This wiki is written for **0.22.1**, the Change Guard hardening release. The seven MCP tools are
+This wiki is written for **0.22.2**, the Change Guard hardening release. The seven MCP tools are
 unchanged: `snapshot_impact`, `snapshot_context`, `snapshot_locate`, `snapshot_read`,
 `snapshot_validate`, `snapshot_explain` and `snapshot_generate`. Reads are live by default, so
 `impact` and `brief` work without a prior generate, and every answer carries a trust envelope
 naming its index source and freshness.
 
-0.22 added `guard` and the portable plugin; 0.22.1 hardens the automatic surfaces: hooks refuse
+0.22 added `guard` and the portable plugin; 0.22.2 hardens the automatic surfaces: hooks refuse
 executable repository configs and stay fail-open, `health` accepts `--no-config`, part reads
 verify their recorded digest, diff redaction covers both sides of a hunk, and the redactor handles
 Dockerfile fallbacks, YAML collections and JSON arrays. The modern `2026-07-28` transport rules are
