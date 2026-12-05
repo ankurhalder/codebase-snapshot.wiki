@@ -3,8 +3,8 @@
 `generate --remote` clones a repository and records where it came from. The clone is shallow,
 single-branch, without submodules, tags or LFS.
 
-    npx codebase-snapshot@0.22.4 generate --remote https://github.com/owner/repo
-    npx codebase-snapshot@0.22.4 generate --remote https://github.com/owner/repo --ref v2.1.0
+    npx codebase-snapshot@0.22.5 generate --remote https://github.com/owner/repo
+    npx codebase-snapshot@0.22.5 generate --remote https://github.com/owner/repo --ref v2.1.0
 
 The manifest's `source` records URL, host, owner, repo, ref and the fetched commit, so the
 artifact is traceable. The run sets `--no-config`: a fetched repository's executable config is
@@ -25,7 +25,7 @@ tests and air-gapped mirrors, not a general bypass.
 
 ## Local / air-gapped
 
-    npx codebase-snapshot@0.22.4 generate --remote file:///srv/git/repo --allow-private
+    npx codebase-snapshot@0.22.5 generate --remote file:///srv/git/repo --allow-private
 
 `file:` requires `--allow-private`. The same SSRF and token rules apply to `https:`; `file:`
 is a local path, not a network fetch.

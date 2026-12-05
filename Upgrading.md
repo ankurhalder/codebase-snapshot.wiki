@@ -1,16 +1,16 @@
 # Upgrading
 
-This wiki is for **0.22.4**. The CLI surface is additive, but 0.21 was a breaking MCP release: the
+This wiki is for **0.22.5**. The CLI surface is additive, but 0.21 was a breaking MCP release: the
 27 overlapping tools became seven, and reads are live by default. 0.22 added `guard` and the
-portable plugin; 0.22.4 hardens the automatic surfaces. The full guide is
+portable plugin; 0.22.5 hardens the automatic surfaces. The full guide is
 [docs/migration.md](https://github.com/ankurhalder/codebase-snapshot/blob/main/docs/migration.md).
 
 ## Fast path
 
-    npx codebase-snapshot@0.22.4 --version
-    npx codebase-snapshot@0.22.4 generate
-    npx codebase-snapshot@0.22.4 validate
-    npx codebase-snapshot@0.22.4 health --deep
+    npx codebase-snapshot@0.22.5 --version
+    npx codebase-snapshot@0.22.5 generate
+    npx codebase-snapshot@0.22.5 validate
+    npx codebase-snapshot@0.22.5 health --deep
 
 If the old snapshot validates and health passes, you are current. If validation reports a
 config/selection mismatch, regenerate with the same flags you now use.
@@ -47,7 +47,7 @@ config/selection mismatch, regenerate with the same flags you now use.
    report their source and freshness.
 4. `validate` accepts `--include-diffs`, `--include-logs` and `--token-tree` because those
    flags change the recorded artifact selection.
-5. 0.22.4 is a one-off patch release approved after the audit fixes; pin `0.22.4` when the
+5. 0.22.5 is a one-off patch release approved after the audit fixes; pin `0.22.5` when the
    same version must run everywhere.
 6. HTTP/MCP limits are strict: an empty batch is `-32600`, a body over the cap gets 413,
    content tools refuse a part over 16 MiB, and a clone in flight is cleaned on shutdown.
@@ -57,7 +57,7 @@ config/selection mismatch, regenerate with the same flags you now use.
 
 ## If you are on 0.12.x
 
-Upgrade to the latest 0.12.x first, then to 0.22.4. The config format has not changed. Run
+Upgrade to the latest 0.12.x first, then to 0.22.5. The config format has not changed. Run
 `health` after the first generate: it is the quickest way to find a snapshot that the newer
 checks reject. Update the MCP client to the seven-tool names in the same step.
 
@@ -69,7 +69,7 @@ scanning. Regenerating is cheaper than debugging a stale artifact.
 
 ## If you are on 0.20.x
 
-Upgrade directly to 0.22.4, regenerate once, and replace your MCP tool names. The snapshot format
+Upgrade directly to 0.22.5, regenerate once, and replace your MCP tool names. The snapshot format
 and config keys are compatible; the MCP surface and the live-read default are the breaking
 changes. `impact` and `brief` can now run without a snapshot, so the first command after upgrade
 can be `codebase-snapshot impact`.
