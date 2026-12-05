@@ -1,4 +1,4 @@
-**codebase-snapshot 0.22.2**
+**codebase-snapshot 0.22.3**
 
 [Home](Home)
 

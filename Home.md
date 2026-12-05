@@ -1,4 +1,4 @@
-# codebase-snapshot 0.22.2
+# codebase-snapshot 0.22.3
 
 Turn a repository into a size-budgeted, validated snapshot for an LLM or an MCP client.
 
@@ -15,14 +15,14 @@ touch, and stays silent when the change is complete.
 
 ## Quick start
 
-    npx codebase-snapshot@0.22.2 init --yes
-    npx codebase-snapshot@0.22.2 generate
-    npx codebase-snapshot@0.22.2 validate
-    npx codebase-snapshot@0.22.2 guard --changed
+    npx codebase-snapshot@0.22.3 init --yes
+    npx codebase-snapshot@0.22.3 generate
+    npx codebase-snapshot@0.22.3 validate
+    npx codebase-snapshot@0.22.3 guard --changed
 
 Or one command, from a clean checkout:
 
-    npx codebase-snapshot@0.22.2 setup
+    npx codebase-snapshot@0.22.3 setup
 
 The snapshot lands in `snapshot/` by default: `README.md`, `PROMPT.md`, `manifest.json`,
 `parts/*.md`, and `reports/` (project tree, navigation, audit).
@@ -44,6 +44,10 @@ The snapshot lands in `snapshot/` by default: `README.md`, `PROMPT.md`, `manifes
 - **Evidence, not file heads.** `snapshot_context` uses parsed declaration spans or explicit
   ranges, filters hidden instructions, and returns a SHA-256 context receipt (optionally Ed25519
   signed) that a reviewer can verify.
+- **Guides by intent.** [Repo to LLM](https://ankurhalder.github.io/codebase-snapshot/repo-to-llm.html),
+  [codebase to Markdown](https://ankurhalder.github.io/codebase-snapshot/codebase-to-markdown.html)
+  and [codebase prompt](https://ankurhalder.github.io/codebase-snapshot/codebase-prompt.html) cover
+  the three queries this tool answers most often.
 
 ## Wiki map
 
@@ -66,20 +70,20 @@ The snapshot lands in `snapshot/` by default: `README.md`, `PROMPT.md`, `manifes
 | [Recipes](Recipes) | Copy-paste workflows for common jobs |
 | [Troubleshooting](Troubleshooting) | The messages people actually hit |
 | [FAQ](FAQ) | Short answers to common questions |
-| [Upgrading](Upgrading) | From 0.12.14 and 0.20.x to 0.22.2 |
+| [Upgrading](Upgrading) | From 0.12.14 and 0.20.x to 0.22.3 |
 | [Development](Development) | Repository layout, tests, release process |
 | [Comparisons](Comparisons) | repomix, gitingest, code2prompt |
 | [Architecture](Architecture) | How a run moves from scan to swap |
 
 ## Current release
 
-This wiki is written for **0.22.2**, the Change Guard hardening release. The seven MCP tools are
+This wiki is written for **0.22.3**, the Change Guard hardening release. The seven MCP tools are
 unchanged: `snapshot_impact`, `snapshot_context`, `snapshot_locate`, `snapshot_read`,
 `snapshot_validate`, `snapshot_explain` and `snapshot_generate`. Reads are live by default, so
 `impact` and `brief` work without a prior generate, and every answer carries a trust envelope
 naming its index source and freshness.
 
-0.22 added `guard` and the portable plugin; 0.22.2 hardens the automatic surfaces: hooks refuse
+0.22 added `guard` and the portable plugin; 0.22.3 hardens the automatic surfaces: hooks refuse
 executable repository configs and stay fail-open, `health` accepts `--no-config`, part reads
 verify their recorded digest, diff redaction covers both sides of a hunk, and the redactor handles
 Dockerfile fallbacks, YAML collections and JSON arrays. The modern `2026-07-28` transport rules are
