@@ -20,11 +20,11 @@ signature; without a key the request fails rather than pretending it is signed.
 
 stdio (default):
 
-    npx -y codebase-snapshot@0.22.5 mcp --cwd /path/to/repo
+    npx -y codebase-snapshot@0.22.6 mcp --cwd /path/to/repo
 
 Streamable HTTP:
 
-    npx -y codebase-snapshot@0.22.5 mcp --http --port 4789
+    npx -y codebase-snapshot@0.22.6 mcp --http --port 4789
 
 The HTTP transport prints a bearer token; pass it as `Authorization: Bearer ...`. Loopback is
 the default; a non-loopback bind requires a token. `--no-auth` is refused off loopback.
