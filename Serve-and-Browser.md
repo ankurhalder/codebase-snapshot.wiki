@@ -2,8 +2,8 @@
 
 `serve` starts a local web page, a small API, and the MCP endpoint on one port.
 
-    npx codebase-snapshot@0.23.0 serve
-    npx codebase-snapshot@0.23.0 serve --port 4788 --token my-token
+    npx codebase-snapshot@0.24.0 serve
+    npx codebase-snapshot@0.24.0 serve --port 4788 --token my-token
 
 It prints the URL and a token. The token is generated per run unless `--token` is passed;
 `--no-auth` is refused on a non-loopback bind. The page asks for the token once and keeps it

@@ -6,9 +6,9 @@ that no documentation file mentions, then stops. A clean check is silent.
 
 ## Direct use
 
-    npx codebase-snapshot@0.23.0 guard --changed
-    npx codebase-snapshot@0.23.0 guard --diff origin/main
-    npx codebase-snapshot@0.23.0 guard --paths src/auth.ts --format json
+    npx codebase-snapshot@0.24.0 guard --changed
+    npx codebase-snapshot@0.24.0 guard --diff origin/main
+    npx codebase-snapshot@0.24.0 guard --paths src/auth.ts --format json
 
 The default is the working tree against `HEAD`. `--paths` treats named repository-relative
 paths as the change. `--diff <ref>` compares against a git ref. Documentation gaps are reported
@@ -20,10 +20,10 @@ symbols of at least three characters; the report adds `kind: "documentation"`, `
 
 ## Hook mode
 
-    npx codebase-snapshot@0.23.0 guard --hook claude
-    npx codebase-snapshot@0.23.0 guard --hook copilot
-    npx codebase-snapshot@0.23.0 guard --hook codex
-    npx codebase-snapshot@0.23.0 guard --hook raw
+    npx codebase-snapshot@0.24.0 guard --hook claude
+    npx codebase-snapshot@0.24.0 guard --hook copilot
+    npx codebase-snapshot@0.24.0 guard --hook codex
+    npx codebase-snapshot@0.24.0 guard --hook raw
 
 Hook mode reads one host payload from stdin and writes the host-shaped `additionalContext`, or
 `{}` when there is nothing to report. It is fail-open: a malformed payload, an unreadable part, a
@@ -51,7 +51,7 @@ Copilot CLI and Devin:
     copilot plugin install ankurhalder/codebase-snapshot:agent-plugin
     devin plugins install ankurhalder/codebase-snapshot#agent-plugin
 
-The hook pins `codebase-snapshot@0.23.0`. The machine needs Node.js 18+ and `npx`.
+The hook pins `codebase-snapshot@0.24.0`. The machine needs Node.js 18+ and `npx`.
 
 ## Reading `--format json`
 
